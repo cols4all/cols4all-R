@@ -52,5 +52,5 @@ Visualization Design. IEEE Transactions on Visualization and Computer
 Graphics, 24(1), Experiment 3.
 }
 \seealso{
-\code{\link[=point_discrim_prob]{point_discrim_prob()}}, \code{\link[=palette_prob_bg]{palette_prob_bg()}}, \code{\link[=visual_angle_to_px]{visual_angle_to_px()}}
+\code{\link[=point_discrim_prob]{point_discrim_prob()}}, \code{\link[=palette_prob_bg]{palette_prob_bg()}}
 }

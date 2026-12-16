@@ -6,7 +6,7 @@
 #'
 #' @section Main functions:
 #' \tabular{ll}{
-#' \code{\link{c4a_gui}}\tab Dashboard for analyzing the palettes \cr
+#' \code{\link{c4a_gui}}\tab Open the cols4all website to analyse the palettes \cr
 #' \code{\link{c4a}}\tab Get the colors from a palette (\code{\link{c4a_na}} for the associated color for missing values) \cr
 #' \code{\link{c4a_plot}}\tab Plot a color palette \cr
 #' }

@@ -98,7 +98,7 @@
 #' @references Szafir, D.A. (2018). Modeling Color Difference for
 #'   Visualization Design. IEEE Transactions on Visualization and Computer
 #'   Graphics, 24(1), Experiment 3.
-#' @seealso [point_discrim_prob()], [palette_prob_bg()], [visual_angle_to_px()]
+#' @seealso [point_discrim_prob()], [palette_prob_bg()]
 #' @export
 line_discrim_prob = function(hex1, hex2, thickness = seq(0.05, 0.5, by = 0.01)) {
 	lab1 = colorspace::coords(as(colorspace::hex2RGB(hex1), "LAB"))[1, c("L", "A", "B")]
@@ -193,7 +193,8 @@ point_discrim_prob = function(hex1, hex2, size = seq(0.25, 2, by = 0.05)) {
 #'   the `angle_convention` package option (see [c4a_options()]).
 #' @return line thickness in pixels
 #' @seealso [px_to_visual_angle()], [line_discrim_prob()], [c4a_options()]
-#' @export
+#' @keywords internal
+#' @noRd
 visual_angle_to_px = function(deg, viewing_distance_in = 30, dpi = 96,
 							   convention = .C4A$angle_convention) {
 	convention = match.arg(convention, c("szafir", "standard"))
@@ -216,7 +217,8 @@ visual_angle_to_px = function(deg, viewing_distance_in = 30, dpi = 96,
 #'   Defaults to the `angle_convention` package option (see [c4a_options()]).
 #' @return line thickness in degrees of visual angle
 #' @seealso [visual_angle_to_px()], [line_discrim_prob()], [c4a_options()]
-#' @export
+#' @keywords internal
+#' @noRd
 px_to_visual_angle = function(px, viewing_distance_in = 30, dpi = 96,
 							   convention = .C4A$angle_convention) {
 	convention = match.arg(convention, c("szafir", "standard"))
@@ -245,7 +247,7 @@ px_to_visual_angle = function(px, viewing_distance_in = 30, dpi = 96,
 #' mark-vs-background discriminability term (the `bdiff` piece of
 #' `"min-lum"`). Szafir's models were fit on two thin/small marks compared
 #' against each other on a field of gray distractors, not a mark against a
-#' large uniform background field, so reusing that ΔE2000-based `bdiff`
+#' large uniform background field, so reusing that Delta E2000-based `bdiff`
 #' logic here is not well founded. `lum_adjust = TRUE` is offered as an
 #' exploratory alternative instead (see below) -- if a background-visibility
 #' floor is wanted for this model, it needs its own justification, not a
@@ -255,7 +257,7 @@ px_to_visual_angle = function(px, viewing_distance_in = 30, dpi = 96,
 #' [point_discrim_prob()] (note the two marks have different validated size
 #' ranges -- 0.05-0.35 degrees for `"line"`, 0.25-2.0 degrees for `"point"`):
 #' - **`lum_adjust = TRUE` is exploratory, not validated.** It multiplies the
-#'   Szafir-derived probability by `lum_factor()`, which was fit on ΔE-based
+#'   Szafir-derived probability by `lum_factor()`, which was fit on Delta E-based
 #'   *distance* data, not probabilities. There is no empirical basis yet for
 #'   combining the two this way -- treat it as a hypothesis to test, not a
 #'   trustworthy correction. It defaults to `FALSE`.

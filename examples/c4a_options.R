@@ -1,21 +1,23 @@
 # Example how to lower the color-blind friendly threshold
-# for categorical palettes (so more smileys in the GUI!)
+# for categorical palettes (so more palettes are classified as colorblind-friendly)
 # CBF_th: one smiley
 # CBVF_th: two smileys
+# These options apply to the scores in R, not to the website (see ?c4a_gui)
 
-# current table
 \dontrun{
-c4a_table(n = 9, sort = "cbfriendly")
+# current number of colorblind-friendly categorical palettes of 9 colors
+x = c4a_scores(type = "cat", n = 9)
+sum(x$cbfriendly >= 1)
 
 opts = c4a_options("CBF_th", "CBVF_th")
 opts$CBF_th$cat["min_dist"] = 7
 opts$CBVF_th$cat["min_dist"] = 10
 
-
 old = c4a_options(opts)
 
-# more smileys :-) :-)
-c4a_table(n = 9, sort = "cbfriendly")
+# more colorblind-friendly palettes
+x = c4a_scores(type = "cat", n = 9)
+sum(x$cbfriendly >= 1)
 
 # set the old settings back
 c4a_options(old)

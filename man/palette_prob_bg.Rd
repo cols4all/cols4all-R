@@ -74,7 +74,7 @@ Unlike \code{palette_dist_bg()}, this function does \strong{not} compute a
 mark-vs-background discriminability term (the \code{bdiff} piece of
 \code{"min-lum"}). Szafir's models were fit on two thin/small marks compared
 against each other on a field of gray distractors, not a mark against a
-large uniform background field, so reusing that ΔE2000-based \code{bdiff}
+large uniform background field, so reusing that Delta E2000-based \code{bdiff}
 logic here is not well founded. \code{lum_adjust = TRUE} is offered as an
 exploratory alternative instead (see below) -- if a background-visibility
 floor is wanted for this model, it needs its own justification, not a
@@ -85,7 +85,7 @@ straight port from the distance version.
 ranges -- 0.05-0.35 degrees for \code{"line"}, 0.25-2.0 degrees for \code{"point"}):
 \itemize{
 \item \strong{\code{lum_adjust = TRUE} is exploratory, not validated.} It multiplies the
-Szafir-derived probability by \code{lum_factor()}, which was fit on ΔE-based
+Szafir-derived probability by \code{lum_factor()}, which was fit on Delta E-based
 \emph{distance} data, not probabilities. There is no empirical basis yet for
 combining the two this way -- treat it as a hypothesis to test, not a
 trustworthy correction. It defaults to \code{FALSE}.

@@ -650,9 +650,9 @@ plot_table = function(p, text.format, text.col, include.na, cvd.sim, coltemp, ve
 
 #' Graphical user interface to analyse palettes
 #'
-#' Graphical user interface to analyse palettes. `c4a_table` shows a table that can be opened in the browser. `c4a_gui` opens the cols4all website (<https://cols4all.org>), a graphical user interface around this table with tabs to analyse a palette in depth.
+#' Graphical user interface to analyse palettes. `c4a_gui` opens the cols4all website (<https://cols4all.org>), which shows a table of palettes and their properties, with tabs to analyse a palette in depth. `c4a_table` (deprecated) shows this table in R; it will be removed in a future version of cols4all, along with the local shiny app.
 #'
-#' Own palettes that are loaded with \code{\link{c4a_load}} are added to the website (as series `"custom"`) and are scored there in the same way as in cols4all. They are not uploaded: they are only stored in the link that is opened. The website applies the default range of sequential and diverging palettes, interpolates in RGB space, and determines the color for missing values itself, so palettes that deviate from these defaults may look slightly different. The website shows at most 20 own palettes with at most 36 colors each.
+#' Own palettes that are loaded with \code{\link{c4a_load}} are added to the website (as series `"custom"`) and are scored there in the same way as in cols4all. The website uses the default settings for this: options set with \code{\link{c4a_options}}, such as thresholds and the nameability function, only apply to the scores in R (see \code{\link{c4a_scores}}). They are not uploaded: they are only stored in the link that is opened. The website applies the default range of sequential and diverging palettes, interpolates in RGB space, and determines the color for missing values itself, so palettes that deviate from these defaults may look slightly different. The website shows at most 20 own palettes with at most 36 colors each.
 #'
 #' With `local = TRUE`, the previous version of the graphical user interface is started: a shiny app that runs locally, for instance for offline use. It requires the packages shiny, shinyjs, kableExtra, colorblindcheck and plotly. It will be removed in a future version of cols4all.
 #'
@@ -691,6 +691,7 @@ plot_table = function(p, text.format, text.col, include.na, cvd.sim, coltemp, ve
 #' @rdname c4a_gui
 #' @name c4a_table
 c4a_table = function(type = c("cat", "seq", "div", "cyc", "bivs", "bivc", "bivd", "bivg"), n = NULL, m = NULL, continuous = FALSE, filters = character(0), cvd.sim = c("none", "bw", "deutan", "protan", "tritan"), col.temp = 6500, sort = "name", text.format = "hex", text.col = "same", series = "all", range = NA, colorsort = "orig", include.na = FALSE, include_tritan = FALSE, show.scores = FALSE, columns = NA, verbose = TRUE) {
+	message("c4a_table() is deprecated and will be removed in a future version of cols4all. The website ", .c4a_website, " (opened with c4a_gui()) shows the same table.")
 	cvd.sim = match.arg(cvd.sim)
 	p = prep_table(type = type, n = n, m = m, continuous = continuous, filters = filters, sort = sort, series = series, range = range, colorsort = colorsort, show.scores = show.scores, columns = columns, verbose = verbose, include_tritan = include_tritan)
 	if (is.null(p)) return(invisible(NULL))

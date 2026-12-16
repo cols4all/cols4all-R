@@ -36,28 +36,30 @@ Get or set global options for c4a. Works similar as the base function \code{opti
    naming_fun_args \tab List of arguments for \code{naming_fun} \cr
    naming_colors \tab Vector of prototype colors for the color names (see examples) \cr
    naming_softmax \tab List of parameters for the softmax function applied to the distance matrix \cr
-   angle_convention \tab Degrees-of-visual-angle <-> pixel conversion used by \code{visual_angle_to_px()} / \code{px_to_visual_angle()}: \code{"szafir"} (default) reproduces Szafir (2018)'s own in-text px-equivalents; \code{"standard"} is the textbook chord formula \cr
+   angle_convention \tab Conversion of degrees of visual angle to pixels, used for the line and point size previews of the local shiny app: \code{"szafir"} (default) reproduces Szafir (2018)'s own in-text px-equivalents; \code{"standard"} is the textbook chord formula \cr
 }
 }
 \examples{
 # Example how to lower the color-blind friendly threshold
-# for categorical palettes (so more smileys in the GUI!)
+# for categorical palettes (so more palettes are classified as colorblind-friendly)
 # CBF_th: one smiley
 # CBVF_th: two smileys
+# These options apply to the scores in R, not to the website (see ?c4a_gui)
 
-# current table
 \dontrun{
-c4a_table(n = 9, sort = "cbfriendly")
+# current number of colorblind-friendly categorical palettes of 9 colors
+x = c4a_scores(type = "cat", n = 9)
+sum(x$cbfriendly >= 1)
 
 opts = c4a_options("CBF_th", "CBVF_th")
 opts$CBF_th$cat["min_dist"] = 7
 opts$CBVF_th$cat["min_dist"] = 10
 
-
 old = c4a_options(opts)
 
-# more smileys :-) :-)
-c4a_table(n = 9, sort = "cbfriendly")
+# more colorblind-friendly palettes
+x = c4a_scores(type = "cat", n = 9)
+sum(x$cbfriendly >= 1)
 
 # set the old settings back
 c4a_options(old)

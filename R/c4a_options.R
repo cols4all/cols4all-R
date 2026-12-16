@@ -26,7 +26,7 @@
 #' | naming_fun_args | List of arguments for `naming_fun` |
 #' | naming_colors | Vector of prototype colors for the color names (see examples) |
 #' | naming_softmax | List of parameters for the softmax function applied to the distance matrix |
-#' | angle_convention | Degrees-of-visual-angle <-> pixel conversion used by `visual_angle_to_px()` / `px_to_visual_angle()`: `"szafir"` (default) reproduces Szafir (2018)'s own in-text px-equivalents; `"standard"` is the textbook chord formula |
+#' | angle_convention | Conversion of degrees of visual angle to pixels, used for the line and point size previews of the local shiny app: `"szafir"` (default) reproduces Szafir (2018)'s own in-text px-equivalents; `"standard"` is the textbook chord formula |
 
 #'
 #' @md

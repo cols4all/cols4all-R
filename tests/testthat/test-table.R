@@ -17,9 +17,17 @@ test_that("an empty selection is explained", {
 test_that("c4a_table works for all simulation options", {
 	skip_if_not_installed("kableExtra")
 	for (cvd in c("none", "bw", "deutan")) {
-		expect_s3_class(c4a_table("cat", n = 5, series = "tol", cvd.sim = cvd, verbose = FALSE), "knitr_kable")
+		expect_s3_class(suppressMessages(c4a_table("cat", n = 5, series = "tol", cvd.sim = cvd, verbose = FALSE)), "knitr_kable")
 	}
-	expect_s3_class(c4a_table("seq", n = 5, series = "tol", col.temp = 2200, verbose = FALSE), "knitr_kable")
-	expect_message(x <- c4a_table("cat", n = 7, filters = "cbf"), "None of the")
+	expect_s3_class(suppressMessages(c4a_table("seq", n = 5, series = "tol", col.temp = 2200, verbose = FALSE)), "knitr_kable")
+	expect_message(c4a_table("cat", n = 5, series = "tol", verbose = FALSE), "deprecated")
+})
+
+test_that("c4a_table explains an empty selection", {
+	skip_if_not_installed("kableExtra")
+	msgs = character(0)
+	x = withCallingHandlers(c4a_table("cat", n = 7, filters = "cbf"),
+		message = function(m) {msgs <<- c(msgs, conditionMessage(m)); invokeRestart("muffleMessage")})
 	expect_null(x)
+	expect_true(any(grepl("None of the", msgs)))
 })
