@@ -43,14 +43,21 @@ Load the package:
 library(cols4all)
 ```
 
-The main tool is a dashboard, which is started with:
+The main tool is the interactive website
+[cols4all.org](https://cols4all.org), which can also be opened from R
+with:
 
 ``` r
 
 c4a_gui()
 ```
 
-[![](reference/figures/cols4all2.jpg)](https://cols4all.github.io/man/figures/cols4all2.jpg)
+Own palettes, loaded with
+[`c4a_load()`](https://cols4all.github.io/reference/c4a_data.md), are
+also shown and scored on the website. They are not uploaded, but only
+stored in the link.
+
+[![](reference/figures/web_overview.jpg)](https://cols4all.github.io/man/figures/web_overview.jpg)
 
 What palettes are available? That is, by default; other palettes can be
 added!
@@ -101,6 +108,20 @@ the main table):
 - 3D Blues: If blue is a palette color, a 3D visual illusion could
   appear.
 - Naming (in development): How well can palette colors be named?
+
+The other tabs analyse a single palette in depth, for instance how well
+colors can be told apart with color vision deficiency (here
+`brewer.set1` with deutan simulation),
+
+[![](reference/figures/web_color_discrimination.jpg)](https://cols4all.github.io/man/figures/web_color_discrimination.jpg)
+
+the contrast ratios with the background and between colors,
+
+[![](reference/figures/web_contrast.jpg)](https://cols4all.github.io/man/figures/web_contrast.jpg)
+
+and how the palette looks in an application, also in dark mode:
+
+[![](reference/figures/web_application_dark.jpg)](https://cols4all.github.io/man/figures/web_application_dark.jpg)
 
 ### Example 1
 
@@ -186,7 +207,8 @@ ggplot(diam_exp, aes(x = carat, y = depth, color = price)) +
 
 Main functions:
 
-- `c4a_gui` Dashboard for analyzing the palettes
+- `c4a_gui` Open the cols4all website to analyse the palettes (including
+  own palettes)
 - `c4a` Get the colors from a palette (`c4a_na` for the associated color
   for missing values)
 - `c4a_plot` Plot a color palette

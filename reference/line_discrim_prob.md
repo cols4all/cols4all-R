@@ -65,5 +65,4 @@ Experiment 3.
 ## See also
 
 [`point_discrim_prob()`](https://cols4all.github.io/reference/point_discrim_prob.md),
-[`palette_prob_bg()`](https://cols4all.github.io/reference/palette_prob_bg.md),
-[`visual_angle_to_px()`](https://cols4all.github.io/reference/visual_angle_to_px.md)
+[`palette_prob_bg()`](https://cols4all.github.io/reference/palette_prob_bg.md)

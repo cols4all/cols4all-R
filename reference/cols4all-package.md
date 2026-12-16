@@ -17,7 +17,7 @@ This page provides a brief overview of all package functions.
 
 |  |  |
 |----|----|
-| [`c4a_gui`](https://cols4all.github.io/reference/c4a_gui.md) | Dashboard for analyzing the palettes |
+| [`c4a_gui`](https://cols4all.github.io/reference/c4a_gui.md) | Open the cols4all website to analyse the palettes |
 | [`c4a`](https://cols4all.github.io/reference/c4a.md) | Get the colors from a palette ([`c4a_na`](https://cols4all.github.io/reference/c4a.md) for the associated color for missing values) |
 | [`c4a_plot`](https://cols4all.github.io/reference/c4a_plot.md) | Plot a color palette |
 
@@ -44,6 +44,8 @@ This page provides a brief overview of all package functions.
 ## See also
 
 Useful links:
+
+- <https://cols4all.org>
 
 - <https://cols4all.github.io/cols4all-R/>
 

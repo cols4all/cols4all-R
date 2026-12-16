@@ -43,20 +43,14 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="cols4all-development-version">cols4all (development version)<a class="anchor" aria-label="anchor" href="#cols4all-development-version"></a></h2>
-<ul><li>c4a_gui() opens the cols4all website, <a href="https://cols4all.org" class="external-link uri">https://cols4all.org</a>, which also shows and scores own palettes loaded with c4a_load(); see ?c4a_gui.</li>
-<li>the shiny app is still available with c4a_gui(local = TRUE), but will be removed in a future version.</li>
-</ul></div>
-    <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.11" id="cols4all-011">cols4all 0.11<a class="anchor" aria-label="anchor" href="#cols4all-011"></a></h2>
-<ul><li>Scientific colour maps (series “scico”) updated to version 9.0</li>
+<ul><li>c4a_gui() opens the cols4all website, <a href="https://cols4all.org" class="external-link uri">https://cols4all.org</a>, which also shows and scores own palettes loaded with c4a_load(); see ?c4a_gui.</li>
+<li>the shiny app, c4a_gui(local = TRUE), and c4a_table() are deprecated and will be removed in a future version.</li>
+<li>Scientific colour maps (series “scico”) updated to version 9.0</li>
 <li>palette “tableau.red_blue_brown” renamed to “tableau.blue_red_brown” (following ggthemes); the old name still works</li>
 <li>separability of colors is now expressed as the percentage of people that can tell two lines or points apart, based on Szafir (2018); see palette_prob_bg()</li>
-<li>second tab of c4a_gui() renamed to “Color Discrimination”</li>
-<li>c4a_gui() and c4a_table() can simulate a warmer display color temperature, e.g. night mode (approximation)</li>
-<li>c4a_table() and c4a_scores() have an argument include_tritan</li>
-<li>c4a_gui() and c4a_table() explain why no palettes are found and what to change</li>
-<li>c4a_gui() is faster and keeps the selected palette in sync across tabs</li>
+<li>c4a_scores() has an argument include_tritan</li>
+<li>the shiny app and c4a_table() can simulate a warmer display color temperature (e.g. night mode), and explain why no palettes are found</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.10" id="cols4all-010">cols4all 0.10<a class="anchor" aria-label="anchor" href="#cols4all-010"></a></h2><p class="text-muted">CRAN release: 2025-10-27</p>

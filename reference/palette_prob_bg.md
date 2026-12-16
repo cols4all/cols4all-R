@@ -106,11 +106,11 @@ Unlike `palette_dist_bg()`, this function does **not** compute a
 mark-vs-background discriminability term (the `bdiff` piece of
 `"min-lum"`). Szafir's models were fit on two thin/small marks compared
 against each other on a field of gray distractors, not a mark against a
-large uniform background field, so reusing that ΔE2000-based `bdiff`
-logic here is not well founded. `lum_adjust = TRUE` is offered as an
-exploratory alternative instead (see below) – if a background-visibility
-floor is wanted for this model, it needs its own justification, not a
-straight port from the distance version.
+large uniform background field, so reusing that Delta E2000-based
+`bdiff` logic here is not well founded. `lum_adjust = TRUE` is offered
+as an exploratory alternative instead (see below) – if a
+background-visibility floor is wanted for this model, it needs its own
+justification, not a straight port from the distance version.
 
 **Caveats**, in addition to those on
 [`line_discrim_prob()`](https://cols4all.github.io/reference/line_discrim_prob.md)
@@ -121,9 +121,10 @@ degrees for `"line"`, 0.25-2.0 degrees for `"point"`):
 
 - **`lum_adjust = TRUE` is exploratory, not validated.** It multiplies
   the Szafir-derived probability by `lum_factor()`, which was fit on
-  ΔE-based *distance* data, not probabilities. There is no empirical
-  basis yet for combining the two this way – treat it as a hypothesis to
-  test, not a trustworthy correction. It defaults to `FALSE`.
+  Delta E-based *distance* data, not probabilities. There is no
+  empirical basis yet for combining the two this way – treat it as a
+  hypothesis to test, not a trustworthy correction. It defaults to
+  `FALSE`.
 
 ## See also
 
